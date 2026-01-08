@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build artifacts (these are generated, so we don't commit them initially)
+# Uncomment if you want to not commit dist files
+# dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp

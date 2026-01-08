@@ -1,0 +1,171 @@
+/* Dropdown Component */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    min-width: 200px;
+    padding: var(--spacing-3) var(--spacing-4);
+    font-size: var(--font-size-base);
+    color: var(--color-secondary-900);
+    background-color: white;
+    border: 1px solid var(--color-secondary-300);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.dropdown-toggle:hover {
+    border-color: var(--color-secondary-400);
+}
+
+.dropdown-toggle:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.dropdown-toggle::after {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: auto;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--color-secondary-600);
+    transition: transform var(--transition-base);
+}
+
+.dropdown.active .dropdown-toggle::after {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + var(--spacing-2));
+    left: 0;
+    min-width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid var(--color-secondary-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all var(--transition-base);
+    z-index: var(--z-dropdown);
+}
+
+.dropdown.active .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu-right {
+    left: auto;
+    right: 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-4);
+    font-size: var(--font-size-base);
+    color: var(--color-secondary-900);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.dropdown-item:hover {
+    background-color: var(--color-primary-50);
+    color: var(--color-primary-700);
+}
+
+.dropdown-item:focus {
+    outline: none;
+    background-color: var(--color-primary-100);
+}
+
+.dropdown-item.active {
+    background-color: var(--color-primary-500);
+    color: white;
+    font-weight: var(--font-weight-medium);
+}
+
+.dropdown-item:not(:last-child) {
+    border-bottom: 1px solid var(--color-secondary-100);
+}
+
+/* Multi-select Dropdown */
+.dropdown-multiselect .dropdown-item {
+    padding-left: var(--spacing-8);
+    position: relative;
+}
+
+.dropdown-multiselect .dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: var(--spacing-4);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-secondary-400);
+    border-radius: var(--radius-sm);
+    background-color: white;
+}
+
+.dropdown-multiselect .dropdown-item.selected::before {
+    background-color: var(--color-primary-500);
+    border-color: var(--color-primary-500);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px;
+}
+
+.dropdown-multiselect .dropdown-item.selected {
+    background-color: var(--color-primary-50);
+}
+
+/* Dropdown disabled state */
+.dropdown.disabled .dropdown-toggle {
+    background-color: var(--color-secondary-100);
+    color: var(--color-secondary-500);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Custom scrollbar for dropdown menu */
+.dropdown-menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    background: var(--color-secondary-100);
+    border-radius: var(--radius-lg);
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--color-secondary-400);
+    border-radius: var(--radius-lg);
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary-500);
+}

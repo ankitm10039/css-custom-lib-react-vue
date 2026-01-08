@@ -1,0 +1,8 @@
+# Development files
+examples/
+.git/
+.gitignore
+*.log
+node_modules/
+
+# Keep only distribution files
